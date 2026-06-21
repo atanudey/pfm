@@ -34,6 +34,19 @@ Open http://localhost:8000
 
 The dot row at the top shows which data sources are active (green = key present).
 
+## Run in the cloud (GitHub Codespaces) — edit & browse from your phone
+The repo ships a `.devcontainer/`, so you can develop and view the app from any
+device (including mobile) without touching your local network:
+
+1. On GitHub: **Code ▸ Codespaces ▸ Create codespace** (on your branch).
+2. It installs `requirements.txt` and auto-starts the app with `--reload`.
+3. Open the **Ports** panel and tap the forwarded **8000** URL to view it.
+
+Because the codespace runs in the cloud, the preview URL works over any mobile
+network — no IPv6, router, or firewall setup needed. Edits in the browser editor
+hot-reload the running app. Note: a fresh codespace has no `.env` keys and uses
+sample data until you add keys and refresh.
+
 ## Turning on each data source (edit `.env`)
 - **AMFI (mutual fund NAVs)** — works with no key. Powers MF history out of the box.
 - **FMP** — paste `FMP_API_KEY`. Adds US stock + Bitcoin history and USD/INR.

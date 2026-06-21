@@ -1,6 +1,15 @@
 [
- {"symbol":"TCS","name":"Tata Consultancy Services","account":"Zerodha","sector":"Software","geo":"India","instr":"Direct Equity","qty":10,"avgCost":3000,"ltp":3100,"invested":30000,"currentValue":31000,"isin":"INE467B01029"},
- {"symbol":"NIFTYBEES","name":"Nippon Nifty 50 ETF","account":"Zerodha","sector":"ETF","geo":"India","instr":"ETF","qty":100,"avgCost":270,"ltp":275,"invested":27000,"currentValue":27500,"isin":"INF204KB14I2"},
- {"symbol":"MSFT","name":"Microsoft","account":"Vested","sector":"Software","geo":"US","instr":"Direct Equity","qty":2,"avgCost":34000,"ltp":36000,"invested":68000,"currentValue":72000,"isin":null},
- {"symbol":"BTC","name":"Bitcoin (CoinDCX)","account":"CoinDCX","sector":"Crypto","geo":"Crypto","instr":"Crypto","qty":0.01,"avgCost":9000000,"ltp":6000000,"invested":90000,"currentValue":60000,"isin":null}
+ {"symbol":"TCS","name":"Tata Consultancy Services","account":"Zerodha","sector":"Software","geo":"India","instr":"Direct Equity","qty":10,"avgCost":3200,"ltp":3850,"invested":32000,"currentValue":38500,"isin":"INE467B01029"},
+ {"symbol":"INFY","name":"Infosys","account":"Zerodha","sector":"Software","geo":"India","instr":"Direct Equity","qty":25,"avgCost":1400,"ltp":1620,"invested":35000,"currentValue":40500,"isin":"INE009A01021"},
+ {"symbol":"RELIANCE","name":"Reliance Industries","account":"Zerodha","sector":"Energy","geo":"India","instr":"Direct Equity","qty":20,"avgCost":2400,"ltp":2950,"invested":48000,"currentValue":59000,"isin":"INE002A01018"},
+ {"symbol":"HDFCBANK","name":"HDFC Bank","account":"Zerodha","sector":"Financials","geo":"India","instr":"Direct Equity","qty":15,"avgCost":1500,"ltp":1680,"invested":22500,"currentValue":25200,"isin":"INE040A01034"},
+ {"symbol":"ITC","name":"ITC","account":"Zerodha","sector":"FMCG","geo":"India","instr":"Direct Equity","qty":80,"avgCost":410,"ltp":470,"invested":32800,"currentValue":37600,"isin":"INE154A01025"},
+ {"symbol":"NIFTYBEES","name":"Nippon Nifty 50 ETF","account":"Zerodha","sector":"ETF","geo":"India","instr":"ETF","qty":100,"avgCost":235,"ltp":278,"invested":23500,"currentValue":27800,"isin":"INF204KB14I2"},
+ {"symbol":"PPFAS","name":"Parag Parikh Flexi Cap (Direct, Growth)","account":"Zerodha","sector":"Flexi Cap","geo":"India","instr":"Mutual Fund","qty":400,"avgCost":62,"ltp":78,"invested":24800,"currentValue":31200,"isin":null},
+ {"symbol":"UTINIFTY","name":"UTI Nifty 50 Index (Direct, Growth)","account":"Zerodha","sector":"Index Fund","geo":"India","instr":"Mutual Fund","qty":300,"avgCost":120,"ltp":145,"invested":36000,"currentValue":43500,"isin":null},
+ {"symbol":"MSFT","name":"Microsoft","account":"Vested","sector":"Software","geo":"US","instr":"Direct Equity","qty":2,"avgCost":34000,"ltp":38500,"invested":68000,"currentValue":77000,"isin":null},
+ {"symbol":"AAPL","name":"Apple","account":"Vested","sector":"Hardware","geo":"US","instr":"Direct Equity","qty":3,"avgCost":16000,"ltp":18500,"invested":48000,"currentValue":55500,"isin":null},
+ {"symbol":"GOOGL","name":"Alphabet","account":"Vested","sector":"Internet","geo":"US","instr":"Direct Equity","qty":4,"avgCost":13000,"ltp":15000,"invested":52000,"currentValue":60000,"isin":null},
+ {"symbol":"BTC","name":"Bitcoin (CoinDCX)","account":"CoinDCX","sector":"Crypto","geo":"Crypto","instr":"Crypto","qty":0.02,"avgCost":4500000,"ltp":6000000,"invested":90000,"currentValue":120000,"isin":null},
+ {"symbol":"ETH","name":"Ethereum (CoinDCX)","account":"CoinDCX","sector":"Crypto","geo":"Crypto","instr":"Crypto","qty":0.5,"avgCost":250000,"ltp":290000,"invested":125000,"currentValue":145000,"isin":null}
 ]

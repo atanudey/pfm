@@ -1,7 +1,20 @@
 [
- {"symbol":"TCS","date":"2024-05-10","side":"buy","qty":10,"price":3000},
- {"symbol":"NIFTYBEES","date":"2024-03-01","side":"buy","qty":60,"price":265},
- {"symbol":"NIFTYBEES","date":"2025-01-15","side":"buy","qty":40,"price":278},
- {"symbol":"MSFT","date":"2024-08-01","side":"buy","qty":2,"price":34000},
- {"symbol":"BTC","date":"2025-11-15","side":"buy","qty":0.01,"price":9000000}
+ {"symbol":"TCS","date":"2023-06-12","side":"buy","qty":10,"price":3200},
+ {"symbol":"INFY","date":"2023-09-05","side":"buy","qty":15,"price":1350},
+ {"symbol":"INFY","date":"2024-07-22","side":"buy","qty":10,"price":1475},
+ {"symbol":"RELIANCE","date":"2023-04-18","side":"buy","qty":20,"price":2400},
+ {"symbol":"HDFCBANK","date":"2024-01-10","side":"buy","qty":15,"price":1500},
+ {"symbol":"ITC","date":"2023-11-20","side":"buy","qty":50,"price":395},
+ {"symbol":"ITC","date":"2024-09-16","side":"buy","qty":30,"price":435},
+ {"symbol":"NIFTYBEES","date":"2023-03-01","side":"buy","qty":60,"price":225},
+ {"symbol":"NIFTYBEES","date":"2024-12-10","side":"buy","qty":40,"price":250},
+ {"symbol":"PPFAS","date":"2023-07-03","side":"buy","qty":200,"price":55},
+ {"symbol":"PPFAS","date":"2024-10-07","side":"buy","qty":200,"price":69},
+ {"symbol":"UTINIFTY","date":"2023-08-15","side":"buy","qty":300,"price":120},
+ {"symbol":"MSFT","date":"2024-02-01","side":"buy","qty":2,"price":34000},
+ {"symbol":"AAPL","date":"2024-05-20","side":"buy","qty":3,"price":16000},
+ {"symbol":"GOOGL","date":"2024-03-11","side":"buy","qty":4,"price":13000},
+ {"symbol":"BTC","date":"2024-11-15","side":"buy","qty":0.01,"price":4000000},
+ {"symbol":"BTC","date":"2025-08-11","side":"buy","qty":0.01,"price":5000000},
+ {"symbol":"ETH","date":"2025-01-20","side":"buy","qty":0.5,"price":250000}
 ]

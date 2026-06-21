@@ -1,0 +1,6 @@
+[
+ {"symbol":"TCS","name":"Tata Consultancy Services","account":"Zerodha","sector":"Software","geo":"India","instr":"Direct Equity","qty":10,"avgCost":3000,"ltp":3100,"invested":30000,"currentValue":31000,"isin":"INE467B01029"},
+ {"symbol":"NIFTYBEES","name":"Nippon Nifty 50 ETF","account":"Zerodha","sector":"ETF","geo":"India","instr":"ETF","qty":100,"avgCost":270,"ltp":275,"invested":27000,"currentValue":27500,"isin":"INF204KB14I2"},
+ {"symbol":"MSFT","name":"Microsoft","account":"Vested","sector":"Software","geo":"US","instr":"Direct Equity","qty":2,"avgCost":34000,"ltp":36000,"invested":68000,"currentValue":72000,"isin":null},
+ {"symbol":"BTC","name":"Bitcoin (CoinDCX)","account":"CoinDCX","sector":"Crypto","geo":"Crypto","instr":"Crypto","qty":0.01,"avgCost":9000000,"ltp":6000000,"invested":90000,"currentValue":60000,"isin":null}
+]

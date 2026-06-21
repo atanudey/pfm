@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/portfolio.db
+
+# your real financial data — keep it local, never push it
+data/seed_holdings.json
+data/seed_trades.json

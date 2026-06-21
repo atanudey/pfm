@@ -1,0 +1,7 @@
+[
+ {"symbol":"TCS","date":"2024-05-10","side":"buy","qty":10,"price":3000},
+ {"symbol":"NIFTYBEES","date":"2024-03-01","side":"buy","qty":60,"price":265},
+ {"symbol":"NIFTYBEES","date":"2025-01-15","side":"buy","qty":40,"price":278},
+ {"symbol":"MSFT","date":"2024-08-01","side":"buy","qty":2,"price":34000},
+ {"symbol":"BTC","date":"2025-11-15","side":"buy","qty":0.01,"price":9000000}
+]

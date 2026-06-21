@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js"></script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b2233;--muted:#6b7385;--line:#e8eaf1;--accent:#3b5bdb;--green:#0f9d58;--red:#d93025}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.on{background:var(--green)}.off{background:#c7ccda}
+nav{display:flex;gap:6px;margin:16px 0 18px;background:var(--card);padding:6px;border-radius:12px;border:1px solid var(--line)}
+nav button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:600;padding:9px;border-radius:8px;cursor:pointer}
+nav button.active{background:var(--accent);color:#fff}
+.screen{display:none}.screen.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(20,30,60,.05)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.strip .cell{padding:16px;border-right:1px solid var(--line)}.strip .cell:last-child{border-right:0}
+.strip .l{color:var(--muted);font-size:12px}.strip .v{font-size:21px;font-weight:700;margin-top:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:880px){.strip{grid-template-columns:1fr 1fr}.grid3,.grid2{grid-template-columns:1fr}}
+.box{position:relative;height:210px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:11.5px;text-transform:uppercase;cursor:pointer}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.overlay{position:fixed;inset:0;background:rgba(20,25,45,.45);display:none;align-items:flex-start;justify-content:center;padding:28px 14px;overflow:auto}
+.modal{background:#fff;border-radius:16px;max-width:760px;width:100%;padding:20px}
+.mstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.mstat{background:var(--bg);border-radius:10px;padding:10px}.mstat .k{font-size:10px;color:var(--muted);text-transform:uppercase}.mstat .v{font-weight:700;margin-top:3px}
+.x{float:right;border:0;background:var(--bg);width:30px;height:30px;border-radius:8px;cursor:pointer}
+.legend{font-size:12px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+button.refresh{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <div><h1>Portfolio</h1><div class="sub" id="sub"></div></div>
+    <button class="refresh" id="refreshBtn">↻ Refresh data</button>
+  </div>
+  <div class="status" id="status"></div>
+  <nav id="tabs">
+    <button data-s="overview" class="active">Overview</button>
+    <button data-s="performance">Performance</button>
+    <button data-s="holdings">Holdings</button>
+    <button data-s="compare">Compare</button>
+  </nav>
+
+  <section class="screen active" id="overview">
+    <div class="strip" id="strip"></div>
+    <div class="grid3">
+      <div class="card"><h3>Account</h3><div class="box"><canvas id="dAcc"></canvas></div><div class="legend" id="lAcc"></div></div>
+      <div class="card"><h3>Sectors</h3><div class="box"><canvas id="dSec"></canvas></div><div class="legend" id="lSec"></div></div>
+      <div class="card"><h3>Top stocks</h3><div class="box"><canvas id="dStk"></canvas></div><div class="legend" id="lStk"></div></div>
+    </div>
+  </section>
+
+  <section class="screen" id="performance">
+    <div class="card"><h3>Portfolio value over time</h3><div class="sub" id="navSub"></div>
+      <div class="box" style="height:300px"><canvas id="navChart"></canvas></div></div>
+  </section>
+
+  <section class="screen" id="holdings">
+    <div class="card"><div style="overflow-x:auto"><table id="hTbl"><thead><tr>
+      <th data-k="symbol">Symbol</th><th data-k="account">Account</th><th data-k="sector">Sector</th>
+      <th data-k="invested">Invested</th><th data-k="current_value">Current</th>
+      <th data-k="pnl">P&amp;L</th><th data-k="ret">Return %</th></tr></thead><tbody id="hBody"></tbody></table></div>
+      <div class="sub" style="margin-top:8px">Click a row for trades + price chart.</div></div>
+  </section>
+
+  <section class="screen" id="compare">
+    <div class="grid2">
+      <div class="card"><h3>India vs US</h3><div class="box"><canvas id="cGeo"></canvas></div></div>
+      <div class="card"><h3>Equity vs ETF vs MF</h3><div class="box"><canvas id="cInstr"></canvas></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal">
+  <button class="x" id="mx">×</button><h2 id="mt" style="margin:0"></h2><div class="sub" id="ms"></div>
+  <div class="mstats" id="mStats"></div>
+  <div class="box" style="height:230px"><canvas id="mChart"></canvas></div>
+  <div style="overflow-x:auto;max-height:260px;margin-top:12px"><table id="mTbl"><thead><tr><th>Date</th><th>Side</th><th>Qty</th><th>Price</th></tr></thead><tbody id="mBody"></tbody></table></div>
+</div></div>
+
+<script>
+const PAL=['#3b5bdb','#5b73e8','#7b93f5','#0f9d58','#37b679','#c47f04','#e8a33d','#7b51d8','#d6336c','#1098ad','#e8590c','#868e96'];
+const inr=n=>n==null?'—':(Math.abs(n)>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':Math.abs(n)>=1e5?'₹'+(n/1e5).toFixed(2)+' L':'₹'+Math.round(n).toLocaleString('en-IN'));
+const pct=n=>n==null?'—':(n>0?'+':'')+(+n).toFixed(2)+'%';
+const $=id=>document.getElementById(id);
+const charts={};
+async function get(u){const r=await fetch(u);return r.json();}
+
+function donut(cid,lid,rows){
+  const tot=rows.reduce((s,r)=>s+r.v,0);
+  if(charts[cid])charts[cid].destroy();
+  charts[cid]=new Chart($(cid),{type:'doughnut',data:{labels:rows.map(r=>r.k),datasets:[{data:rows.map(r=>r.v),backgroundColor:rows.map((_,i)=>PAL[i%PAL.length]),borderWidth:2,borderColor:'#fff'}]},
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.label+': '+inr(c.raw)+' ('+(c.raw/tot*100).toFixed(1)+'%)'}}},cutout:'60%',maintainAspectRatio:false}});
+  $(lid).innerHTML=rows.slice(0,6).map((r,i)=>`<div><i style="background:${PAL[i%PAL.length]}"></i>${r.k} — ${(r.v/tot*100).toFixed(1)}%</div>`).join('');
+}
+function agg(hold,key,top){
+  const m={};hold.forEach(h=>{const k=h[key]||'?';m[k]=(m[k]||0)+(h.current_value||0);});
+  let rows=Object.entries(m).map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v);
+  if(top&&rows.length>top){const head=rows.slice(0,top),rest=rows.slice(top).reduce((s,r)=>s+r.v,0);rows=head.concat([{k:'Others',v:rest}]);}
+  return rows;
+}
+
+let HOLD=[];
+async function loadAll(){
+  const st=await get('/api/sources/status');
+  $('status').innerHTML=Object.entries({Zerodha:st.zerodha,FMP:st.fmp,'Alpha Vantage':st.alphavantage,AMFI:st.amfi})
+    .map(([k,v])=>`<span class="dot ${v?'on':'off'}"></span>${k}`).join(' &nbsp; ');
+  const d=await get('/api/holdings');HOLD=d.holdings;const s=d.summary;
+  $('sub').textContent='Net invested '+inr(s.invested)+' · current '+inr(s.present);
+  $('strip').innerHTML=[['Invested',inr(s.invested)],['Present value',inr(s.present)],
+    ['Unrealized P&L',`<span class="${s.pnl>=0?'pos':'neg'}">${inr(s.pnl)}</span>`],['Return %',`<span class="${s.returnPct>=0?'pos':'neg'}">${pct(s.returnPct)}</span>`]]
+    .map(([l,v])=>`<div class="cell"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+  donut('dAcc','lAcc',agg(HOLD,'account'));donut('dSec','lSec',agg(HOLD,'sector'));donut('dStk','lStk',agg(HOLD,'symbol',10));
+  renderHoldings();loadNav();loadCompare();
+}
+let sk='current_value',sd=-1;
+function renderHoldings(){
+  const rows=[...HOLD].sort((a,b)=>{let va=a[sk],vb=b[sk];if(sk==='ret'){va=a.current_value/a.invested;vb=b.current_value/b.invested;}if(typeof va==='string')return sd*va.localeCompare(vb);return sd*((va||0)-(vb||0));});
+  $('hBody').innerHTML=rows.map(h=>{const pnl=(h.current_value||0)-(h.invested||0),ret=h.invested?pnl/h.invested*100:0;
+    return `<tr data-sym="${h.symbol}"><td>${h.symbol}</td><td>${h.account}</td><td>${h.sector}</td><td>${inr(h.invested)}</td><td>${inr(h.current_value)}</td><td class="${pnl>=0?'pos':'neg'}">${inr(pnl)}</td><td class="${ret>=0?'pos':'neg'}">${pct(ret)}</td></tr>`;}).join('');
+  document.querySelectorAll('#hBody tr').forEach(tr=>tr.onclick=()=>openHolding(tr.dataset.sym));
+}
+document.querySelectorAll('#hTbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sk===k)sd*=-1;else{sk=k;sd=-1;}renderHoldings();});
+
+async function loadNav(){
+  const d=await get('/api/nav');
+  $('navSub').textContent='Blue = reconstructed value of holdings with price history (~'+d.coveredPct+'% of portfolio). Green = recorded total each day.';
+  const ds=[];
+  if(d.reconstructed.length>1)ds.push({label:'Reconstructed value',data:d.reconstructed.map(p=>({x:new Date(p.d).getTime(),y:p.v})),borderColor:'#3b5bdb',backgroundColor:'rgba(59,91,219,.08)',fill:true,pointRadius:0,borderWidth:2,tension:.25});
+  if(d.forward.length)ds.push({label:'Total (recorded)',data:d.forward.map(p=>({x:new Date(p.snap_date).getTime(),y:p.total_value})),borderColor:'#0f9d58',pointRadius:d.forward.length<=2?4:0,borderWidth:2,borderDash:[4,3]});
+  if(charts.nav)charts.nav.destroy();
+  charts.nav=new Chart($('navChart'),{type:'line',data:{datasets:ds},options:{maintainAspectRatio:false,plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>' '+inr(c.raw.y)}}},scales:{x:{type:'linear',ticks:{maxTicksLimit:8,callback:v=>new Date(v).toLocaleDateString('en-IN',{month:'short',year:'2-digit'})}},y:{ticks:{callback:inr}}}}});
+}
+async function loadCompare(){
+  const d=await get('/api/compare');
+  const bar=(cid,g)=>{if(charts[cid])charts[cid].destroy();charts[cid]=new Chart($(cid),{type:'bar',data:{labels:g.map(x=>x.name),datasets:[{label:'Return %',data:g.map(x=>x.returnPct),backgroundColor:'#3b5bdb',borderRadius:6}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'}}}}});};
+  bar('cGeo',d.byGeo);bar('cInstr',d.byInstr);
+}
+async function openHolding(sym){
+  const d=await get('/api/holding/'+encodeURIComponent(sym));const h=d.holding;if(!h)return;
+  $('mt').textContent=sym;$('ms').textContent=`${h.name||''} · ${h.account} · ${h.sector}`+(h.isin?' · ISIN '+h.isin:'');
+  const pnl=(h.current_value||0)-(h.invested||0),ret=h.invested?pnl/h.invested*100:0;
+  $('mStats').innerHTML=[['Qty',h.qty],['Avg cost',inr(h.avg_cost)],['LTP',inr(h.ltp)],['% of book','—'],
+    ['Invested',inr(h.invested)],['Current',inr(h.current_value)],['Unrealized P&L',inr(pnl)],['Return %',pct(ret)]]
+    .map(([k,v])=>`<div class="mstat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  $('mBody').innerHTML=d.trades.map(t=>`<tr><td>${t.trade_date}</td><td>${t.side.toUpperCase()}</td><td>${t.qty}</td><td>${inr(t.price)}</td></tr>`).join('');
+  const buys=d.trades.filter(t=>t.side==='buy').map(t=>({x:new Date(t.trade_date).getTime(),y:t.price}));
+  const sells=d.trades.filter(t=>t.side==='sell').map(t=>({x:new Date(t.trade_date).getTime(),y:t.price}));
+  const line=d.prices.map(p=>({x:new Date(p.price_date).getTime(),y:p.close}));
+  const ds=[];
+  if(line.length)ds.push({type:'line',label:'Price',data:line,borderColor:'#3b5bdb',pointRadius:0,borderWidth:2,fill:false});
+  ds.push({type:'scatter',label:'Buys',data:buys,backgroundColor:'#0f9d58',pointRadius:5});
+  ds.push({type:'scatter',label:'Sells',data:sells,backgroundColor:'#d93025',pointRadius:5});
+  if(charts.m)charts.m.destroy();
+  charts.m=new Chart($('mChart'),{data:{datasets:ds},options:{maintainAspectRatio:false,plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>' '+inr(c.raw.y)}}},scales:{x:{type:'linear',ticks:{maxTicksLimit:6,callback:v=>new Date(v).toLocaleDateString('en-IN',{month:'short',year:'2-digit'})}},y:{ticks:{callback:v=>'₹'+v}}}}});
+  $('overlay').style.display='flex';
+}
+$('mx').onclick=()=>$('overlay').style.display='none';
+$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').style.display='none';};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.s).classList.add('active');});
+$('refreshBtn').onclick=async()=>{$('refreshBtn').textContent='Refreshing…';await fetch('/api/refresh',{method:'POST'});$('refreshBtn').textContent='↻ Refresh data';loadAll();};
+loadAll();
+</script>
+</body>
+</html>
